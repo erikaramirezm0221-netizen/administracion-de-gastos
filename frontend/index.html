@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+        name="description"
+        content="Formulario para registrar ingresos y gastos."
+    >
+
+    <title>Capital - Nuevo movimiento</title>
+
+    <link rel="preconnect" href="[fonts.googleapis.com](https://fonts.googleapis.com)">
+    <link rel="preconnect" href="[fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
+    <link
+        href="[fonts.googleapis.com](https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap)"
+        rel="stylesheet"
+    >
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <main class="app-shell">
+        <section class="hero" aria-labelledby="page-title">
+            <nav class="navigation" aria-label="Navegación principal">
+                <a class="brand" href="#" aria-label="Ir al inicio">
+                    <span class="brand__icon">C</span>
+                    <span>CAPITAL</span>
+                </a>
+
+                <span class="navigation__status">
+                    <span class="navigation__dot"></span>
+                    Finanzas bajo control
+                </span>
+            </nav>
+
+            <div class="hero__content">
+                <span class="eyebrow">REGISTRO FINANCIERO</span>
+
+                <h1 id="page-title">
+                    Cada movimiento
+                    <span>cuenta.</span>
+                </h1>
+
+                <p>
+                    Registra tus ingresos y gastos sin ruido.
+                    Información precisa para decisiones inteligentes.
+                </p>
+
+                <div class="hero__decoration" aria-hidden="true">
+                    <span>01</span>
+                    <div></div>
+                    <span>CONTROL</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="form-section">
+            <div class="form-card">
+                <header class="form-card__header">
+                    <div>
+                        <span class="form-card__number">01</span>
+                        <p>NUEVO REGISTRO</p>
+                    </div>
+
+                    <span class="form-card__badge">MOVIMIENTO</span>
+                </header>
+
+                <form id="transaction-form" novalidate>
+                    <fieldset class="transaction-type">
+                        <legend>Tipo de movimiento</legend>
+
+                        <div class="transaction-type__options">
+                            <label class="type-option type-option--expense">
+                                <input
+                                    type="radio"
+                                    name="tipo"
+                                    value="gasto"
+                                    checked
+                                >
+                                <span class="type-option__content">
+                                    <span class="type-option__icon">-</span>
+                                    <span>
+                                        <strong>Gasto</strong>
+                                        <small>Dinero que sale</small>
+                                    </span>
+                                </span>
+                            </label>
+
+                            <label class="type-option type-option--income">
+                                <input
+                                    type="radio"
+                                    name="tipo"
+                                    value="ingreso"
+                                >
+                                <span class="type-option__content">
+                                    <span class="type-option__icon">+</span>
+                                    <span>
+                                        <strong>Ingreso</strong>
+                                        <small>Dinero que entra</small>
+                                    </span>
+                                </span>
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <div class="field field--amount">
+                        <label for="monto">Monto</label>
+
+                        <div class="amount-input">
+                            <span class="amount-input__currency">$</span>
+                            <input
+                                id="monto"
+                                name="monto"
+                                type="number"
+                                inputmode="decimal"
+                                min="0.01"
+                                step="0.01"
+                                placeholder="0.00"
+                                required
+                            >
+                            <span class="amount-input__code">COP</span>
+                        </div>
+
+                        <span class="field__error">
+                            Ingresa un monto mayor que cero.
+                        </span>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="categoria">Categoría</label>
+
+                            <div class="select-wrapper">
+                                <select
+                                    id="categoria"
+                                    name="categoria"
+                                    required
+                                >
+                                    <option value="" selected disabled>
+                                        Selecciona una categoría
+                                    </option>
+                                    <option value="alimentacion">Alimentación</option>
+                                    <option value="transporte">Transporte</option>
+                                    <option value="vivienda">Vivienda</option>
+                                    <option value="salud">Salud</option>
+                                    <option value="educacion">Educación</option>
+                                    <option value="entretenimiento">Entretenimiento</option>
+                                    <option value="salario">Salario</option>
+                                    <option value="inversiones">Inversiones</option>
+                                    <option value="otros">Otros</option>
+                                </select>
+
+                                <span class="select-wrapper__arrow">↓</span>
+                            </div>
+
+                            <span class="field__error">
+                                Selecciona una categoría.
+                            </span>
+                        </div>
+
+                        <div class="field">
+                            <label for="fecha">Fecha</label>
+
+                            <input
+                                id="fecha"
+                                name="fecha"
+                                type="date"
+                                required
+                            >
+
+                            <span class="field__error">
+                                Selecciona una fecha.
+                            </span>
+                        </div>
+                    </div>
+
+                    <button class="submit-button" type="submit">
+                        <span>Registrar movimiento</span>
+                        <span class="submit-button__arrow">↗</span>
+                    </button>
+
+                    <p
+                        id="form-message"
+                        class="form-message"
+                        role="status"
+                        aria-live="polite"
+                    ></p>
+                </form>
+
+                <footer class="form-card__footer">
+                    <span>DATOS PROTEGIDOS</span>
+                    <span>CAPITAL / 2026</span>
+                </footer>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const form = document.querySelector("#transaction-form");
+        const dateInput = document.querySelector("#fecha");
+        const message = document.querySelector("#form-message");
+
+        const today = new Date();
+        const localToday = [
+            today.getFullYear(),
+            String(today.getMonth() + 1).padStart(2, "0"),
+            String(today.getDate()).padStart(2, "0")
+        ].join("-");
+
+        dateInput.value = localToday;
+
+        form.addEventListener("submit", (event) => {
+            event.preventDefault();
+            form.classList.add("was-validated");
+
+            if (!form.checkValidity()) {
+                message.textContent = "Revisa los campos marcados.";
+                message.className = "form-message form-message--error";
+                return;
+            }
+
+            const data = new FormData(form);
+            const movement = Object.fromEntries(data.entries());
+
+            console.log("Movimiento registrado:", movement);
+
+            message.textContent = "Movimiento registrado correctamente.";
+            message.className = "form-message form-message--success";
+
+            form.reset();
+            dateInput.value = localToday;
+            form.classList.remove("was-validated");
+        });
+    </script>
+</body>
+</html>
