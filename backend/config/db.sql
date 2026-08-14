@@ -1,30 +1,41 @@
 -- 1. Crear Tabla de Categorías
+create database registro
+
+use registro
+
 CREATE TABLE categorias (
-    id INT IDENTITY(1,1) PRIMARY KEY,
+    id INT AUTO_INCREMENT PRIMARY KEY,
     nombre VARCHAR(50) NOT NULL,
-    tipo VARCHAR(20) NOT NULL CHECK (tipo IN ('Ingreso', 'Gasto', 'Ambos')),
+    tipo VARCHAR(20) NOT NULL,
     descripcion VARCHAR(255),
-    fecha_creacion DATETIME DEFAULT GETDATE()
+    fecha_creacion DATETIME DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT chk_categorias_tipo
+        CHECK (tipo IN ('Ingreso', 'Gasto', 'Ambos'))
 );
+
 
 -- 2. Crear Tabla de Transacciones (Movimientos)
 CREATE TABLE transacciones (
-    id INT IDENTITY(1,1) PRIMARY KEY,
+    id INT AUTO_INCREMENT PRIMARY KEY,
     categoria_id INT NOT NULL,
-    tipo_movimiento VARCHAR(20) NOT NULL CHECK (tipo_movimiento IN ('Ingreso', 'Gasto')),
+    tipo_movimiento VARCHAR(20) NOT NULL,
     monto DECIMAL(12, 2) NOT NULL,
     descripcion VARCHAR(255),
     fecha_transaccion DATE NOT NULL,
-    fecha_creacion DATETIME DEFAULT GETDATE(),
-    -- Relación con categorías
-    CONSTRAINT fk_transacciones_categoria 
-        FOREIGN KEY (categoria_id) 
-        REFERENCES categorias(id) 
-        ON DELETE NO ACTION 
+    fecha_creacion DATETIME DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT chk_transacciones_tipo
+        CHECK (tipo_movimiento IN ('Ingreso', 'Gasto')),
+
+    CONSTRAINT fk_transacciones_categoria
+        FOREIGN KEY (categoria_id)
+        REFERENCES categorias(id)
+        ON DELETE NO ACTION
         ON UPDATE CASCADE
 );
 
--- 3. Insertar exactamente tus categorías
+
+-- 3. Insertar categorías
 INSERT INTO categorias (nombre, tipo) VALUES
 ('Alimentación', 'Gasto'),
 ('Transporte', 'Gasto'),
