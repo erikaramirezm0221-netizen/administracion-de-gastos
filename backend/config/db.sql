@@ -1,3 +1,4 @@
+-- Active: 1786667002701@@127.0.0.1@3306@registro
 -- 1. Crear Tabla de Categorías
 create database registro
 

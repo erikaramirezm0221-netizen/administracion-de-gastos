@@ -1,4 +1,4 @@
-const mysql = require(mysql2)
+const mysql = require("mysql2")
 
 const pool = mysql.createPool (
 {
@@ -6,7 +6,7 @@ const pool = mysql.createPool (
     user: 'root',
     paswort: '',
     port: 3306,
-    database: registro 
+    database: "registro"
 }
 
 )
