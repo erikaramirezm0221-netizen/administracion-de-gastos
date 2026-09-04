@@ -2,9 +2,20 @@ const model = require("../model/gastos.model")
 
 class GastosController {
 
-static async consultarGastos(request, response){
+static async consultarCategorias(request, response){
 
-    const movimiento = await model.consultarGastos()
+    const categorias = await model.consultarCategorias()
+
+    response.status(200).json({
+        data : categorias 
+    })
+
+
+    }
+    
+    static async consultarTransacciones(request, response){
+
+    const movimiento = await model.consultarTransacciones()
 
     response.status(200).json({
         data : movimiento 
@@ -12,6 +23,5 @@ static async consultarGastos(request, response){
 
 
     }
-    
 }
 module.exports  = GastosController
