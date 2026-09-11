@@ -1,12 +1,10 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta
-        name="description"
-        content="Formulario para registrar ingresos y gastos."
-    >
+    <meta name="description" content="Formulario para registrar ingresos y gastos.">
 
     <title>Capital - Nuevo movimiento</title>
 
@@ -14,8 +12,7 @@
     <link rel="preconnect" href="[fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
     <link
         href="[fonts.googleapis.com](https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap)"
-        rel="stylesheet"
-    >
+        rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 
@@ -72,12 +69,7 @@
 
                         <div class="transaction-type__options">
                             <label class="type-option type-option--expense">
-                                <input
-                                    type="radio"
-                                    name="tipo"
-                                    value="gasto"
-                                    checked
-                                >
+                                <input type="radio" name="tipo" value="gasto" checked>
                                 <span class="type-option__content">
                                     <span class="type-option__icon">-</span>
                                     <span>
@@ -88,11 +80,7 @@
                             </label>
 
                             <label class="type-option type-option--income">
-                                <input
-                                    type="radio"
-                                    name="tipo"
-                                    value="ingreso"
-                                >
+                                <input type="radio" name="tipo" value="ingreso">
                                 <span class="type-option__content">
                                     <span class="type-option__icon">+</span>
                                     <span>
@@ -109,16 +97,8 @@
 
                         <div class="amount-input">
                             <span class="amount-input__currency">$</span>
-                            <input
-                                id="monto"
-                                name="monto"
-                                type="number"
-                                inputmode="decimal"
-                                min="0.01"
-                                step="0.01"
-                                placeholder="0.00"
-                                required
-                            >
+                            <input id="monto" name="monto" type="number" inputmode="decimal" min="0.01" step="0.01"
+                                placeholder="0.00" required>
                             <span class="amount-input__code">COP</span>
                         </div>
 
@@ -132,23 +112,11 @@
                             <label for="categoria">Categoría</label>
 
                             <div class="select-wrapper">
-                                <select
-                                    id="categoria"
-                                    name="categoria"
-                                    required
-                                >
+                                <select id="categoria" name="categoria" required>
                                     <option value="" selected disabled>
                                         Selecciona una categoría
                                     </option>
-                                    <option value="alimentacion">Alimentación</option>
-                                    <option value="transporte">Transporte</option>
-                                    <option value="vivienda">Vivienda</option>
-                                    <option value="salud">Salud</option>
-                                    <option value="educacion">Educación</option>
-                                    <option value="entretenimiento">Entretenimiento</option>
-                                    <option value="salario">Salario</option>
-                                    <option value="inversiones">Inversiones</option>
-                                    <option value="otros">Otros</option>
+                                    <!-- a qui va ir lo que traiga de mi base de datos  -->
                                 </select>
 
                                 <span class="select-wrapper__arrow">↓</span>
@@ -162,12 +130,7 @@
                         <div class="field">
                             <label for="fecha">Fecha</label>
 
-                            <input
-                                id="fecha"
-                                name="fecha"
-                                type="date"
-                                required
-                            >
+                            <input id="fecha" name="fecha" type="date" required>
 
                             <span class="field__error">
                                 Selecciona una fecha.
@@ -180,12 +143,7 @@
                         <span class="submit-button__arrow">↗</span>
                     </button>
 
-                    <p
-                        id="form-message"
-                        class="form-message"
-                        role="status"
-                        aria-live="polite"
-                    ></p>
+                    <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
                 </form>
 
                 <footer class="form-card__footer">
@@ -233,5 +191,7 @@
             form.classList.remove("was-validated");
         });
     </script>
+    <script src="js/consumo.js"> </script<>
 </body>
+
 </html>
